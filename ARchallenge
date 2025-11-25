@@ -1,0 +1,134 @@
+import java.security.SecureRandom;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class PasswordGenerator {
+
+    private static final String UPPERCASE = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    private static final String LOWERCASE = "abcdefghijklmnopqrstuvwxyz";
+    private static final String DIGITS = "0123456789";
+    private static final String SYMBOLS = "!@#$%^&*()-_=+[]{}|;:'\",.<>?/";
+
+    private static SecureRandom random = new SecureRandom();
+    private static Scanner scanner = new Scanner(System.in);
+
+    public static void main(String[] args) {
+        int length = solicitarLongitud();
+        boolean incluirMayusculas = solicitarOpcion("¿Desea incluir letras mayúsculas? (s/n): ");
+        boolean incluirMinusculas = solicitarOpcion("¿Desea incluir letras minúsculas? (s/n): ");
+        boolean incluirDigitos = solicitarOpcion("¿Desea incluir dígitos? (s/n): ");
+        boolean incluirSimbolos = solicitarOpcion("¿Desea incluir símbolos? (s/n): ");
+
+        // Reglas personalizadas
+        boolean requiereMayusculas = solicitarOpcion("¿Debe contener al menos una mayúscula? (s/n): ");
+        boolean requiereMinusculas = solicitarOpcion("¿Debe contener al menos una minúscula? (s/n): ");
+        boolean requiereDigitos = solicitarOpcion("¿Debe contener al menos un dígito? (s/n): ");
+        boolean requiereSimbolos = solicitarOpcion("¿Debe contener al menos un símbolo? (s/n): ");
+
+        // Verificación básica de selección
+        if (!incluirMayusculas && !incluirMinusculas && !incluirDigitos && !incluirSimbolos) {
+            System.out.println("Debe seleccionar al menos un tipo de carácter.");
+            return;
+        }
+
+        String contraseña = generarContrasena(length, incluirMayusculas, incluirMinusculas, incluirDigitos, incluirSimbolos,
+                requiereMayusculas, requiereMinusculas, requiereDigitos, requiereSimbolos);
+
+        System.out.println("Contraseña generada: " + contraseña);
+    }
+
+    private static int solicitarLongitud() {
+        int longitud = 0;
+        do {
+            System.out.print("Ingrese la longitud de la contraseña (mayor que 0): ");
+            if (scanner.hasNextInt()) {
+                longitud = scanner.nextInt();
+                if (longitud < 1) {
+                    System.out.println("La longitud debe ser mayor que 0.");
+                }
+            } else {
+                System.out.println("Entrada inválida. Por favor, ingrese un número entero.");
+                scanner.next(); // limpiar entrada inválida
+            }
+        } while (longitud < 1);
+        return longitud;
+    }
+
+    private static boolean solicitarOpcion(String mensaje) {
+        System.out.print(mensaje);
+        String entrada = scanner.next().toLowerCase();
+        return entrada.equals("s");
+    }
+
+    private static String generarContrasena(
+            int longitud,
+            boolean incluirMayusculas,
+            boolean incluirMinusculas,
+            boolean incluirDigitos,
+            boolean incluirSimbolos,
+            boolean requiereMayusculas,
+            boolean requiereMinusculas,
+           boolean requiereDigitos,
+            boolean requiereSimbolos) {
+
+        StringBuilder caracterPosibles = new StringBuilder();
+
+        if (incluirMayusculas) {
+            caracterPosibles.append(UPPERCASE);
+        }
+        if (incluirMinusculas) {
+            caracterPosibles.append(LOWERCASE);
+        }
+        if (incluirDigitos) {
+            caracterPosibles.append(DIGITS);
+        }
+        if (incluirSimbolos) {
+            caracterPosibles.append(SYMBOLS);
+        }
+
+        List<Character> passwordChars = new ArrayList<>();
+
+        // Asegurar que se cumplen las reglas
+        if (requiereMayusculas && incluirMayusculas) {
+            passwordChars.add(getRandomChar(UPPERCASE));
+        }
+        if (requiereMinusculas && incluirMinusculas) {
+            passwordChars.add(getRandomChar(LOWERCASE));
+        }
+        if (requiereDigitos && incluirDigitos) {
+            passwordChars.add(getRandomChar(DIGITS));
+        }
+        if (requiereSimbolos && incluirSimbolos) {
+            passwordChars.add(getRandomChar(SYMBOLS));
+        }
+
+        // Rellenar el resto de la contraseña
+        while (passwordChars.size() < longitud) {
+            char c = getRandomChar(caracterPosibles.toString());
+            passwordChars.add(c);
+        }
+
+        // Barajar la lista para aleatorizar la posición de los caracteres
+        for (int i = passwordChars.size() - 1; i > 0; i--) {
+            int j = random.nextInt(i + 1);
+            // Intercambiar
+            char temp = passwordChars.get(i);
+            passwordChars.set(i, passwordChars.get(j));
+            passwordChars.set(j, temp);
+        }
+
+        // Convertir a String
+        StringBuilder password = new StringBuilder();
+        for (char c : passwordChars) {
+            password.append(c);
+        }
+
+        return password.toString();
+    }
+
+    private static char getRandomChar(String caracteres) {
+        int index = random.nextInt(caracteres.length());
+        return caracteres.charAt(index);
+    }
+}

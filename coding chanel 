@@ -1,0 +1,15 @@
+public class Slices {
+
+    public static void main(String[] args) {
+
+        int slicesPerPizza = 8;
+        int pizzas = 4;
+        int attendees = 5;
+
+        int totalSlices = slicesPerPizza * pizzas;
+        int slicesPerPerson = totalSlices / attendees;
+        int slicesRemaining = totalSlices % attendees;
+
+        System.out.println("Each person will get " + slicesPerPerson + " slices.");
+        System.out.println("There will be " + slicesRemaining + " slices left.");
+    }

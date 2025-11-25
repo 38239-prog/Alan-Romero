@@ -1,0 +1,110 @@
+
+
+public class TemperatureConverter {
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Welcome to the Temperature Converter!");
+
+        // Read input temperature
+        double inputTemp = 0;
+        while (true) {
+            System.out.print("Enter the temperature value: ");
+            String tempInput = scanner.nextLine();
+            try {
+                inputTemp = Double.parseDouble(tempInput);
+                break;
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please enter a numeric value.");
+            }
+        }
+
+        // Select input unit
+        String[] units = {"Celsius", "Fahrenheit", "Kelvin"};
+        int inputUnit = selectUnit(scanner, "Select the input unit:", units);
+
+        // Select output unit
+        int outputUnit = selectUnit(scanner, "Select the output unit:", units);
+
+        // Validate Kelvin temperature (Kelvin cannot be negative)
+        if (units[inputUnit].equals("Kelvin") && inputTemp < 0) {
+            System.out.println("Invalid temperature: Kelvin cannot be negative.");
+            scanner.close();
+            return;
+        }
+
+        // Convert input to Celsius as an intermediate for simplicity
+        double tempInCelsius = 0;
+
+        switch (inputUnit) {
+            case 0: // Celsius
+                tempInCelsius = inputTemp;
+                break;
+            case 1: // Fahrenheit
+                tempInCelsius = fahrenheitToCelsius(inputTemp);
+                break;
+            case 2: // Kelvin
+                tempInCelsius = kelvinToCelsius(inputTemp);
+                break;
+        }
+
+        // Convert from Celsius to desired output unit
+        double resultTemp = 0;
+        switch (outputUnit) {
+            case 0: // Celsius
+                resultTemp = tempInCelsius;
+                break;
+            case 1: // Fahrenheit
+                resultTemp = celsiusToFahrenheit(tempInCelsius);
+                break;
+            case 2: // Kelvin
+                resultTemp = celsiusToKelvin(tempInCelsius);
+                break;
+        }
+
+        // Display result with two decimal places
+        System.out.printf("Converted temperature: %.2f %s\n", resultTemp, units[outputUnit]);
+        scanner.close();
+    }
+
+    // Method to select unit
+    private static int selectUnit(Scanner scanner, String prompt, String[] units) {
+        int choice = -1;
+        while (true) {
+            System.out.println(prompt);
+            for (int i = 0; i < units.length; i++) {
+                System.out.printf("%d. %s\n", i + 1, units[i]);
+            }
+            System.out.print("Enter choice (1-" + units.length + "): ");
+            String input = scanner.nextLine();
+            try {
+                choice = Integer.parseInt(input);
+                if (choice >= 1 && choice <= units.length) {
+                    return choice - 1;
+                } else {
+                    System.out.println("Invalid choice. Please select from the list.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please enter a number.");
+            }
+        }
+    }
+
+    // Conversion formulas
+    private static double fahrenheitToCelsius(double f) {
+        return (f - 32) * 5 / 9;
+    }
+
+    private static double celsiusToFahrenheit(double c) {
+        return c * 9 / 5 + 32;
+    }
+
+    private static double kelvinToCelsius(double k) {
+        return k - 273.15;
+    }
+
+    private static double celsiusToKelvin(double c) {
+        return c + 273.15;
+    }
+}

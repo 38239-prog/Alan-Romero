@@ -1,0 +1,84 @@
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Scanner;
+
+public class GradeTracker {
+    // Stores all student records (Checklist 2)
+    private List<Student> students = new ArrayList<>();
+    private Scanner scanner = new Scanner(System.in);
+
+    public static void main(String[] args) {
+        GradeTracker tracker = new GradeTracker();
+        tracker.initializeStudents();
+        tracker.runMenu();
+    }
+
+    // Helper method to populate initial data (MIN of 10 students)
+    public void initializeStudents() {
+        students.add(new Student("Alice", 92.5));
+        students.add(new Student("Bob", 88.0));
+        students.add(new Student("Charlie", 75.0));
+        students.add(new Student("David", 61.5));
+        students.add(new Student("Eve", 95.0));
+      
+
+  
+
+            int choice = scanner.nextInt();
+            scanner.nextLine(); // Consume newline
+
+            switch (choice) {
+                case 1: displayAllStudents(); break;
+                case 2: searchStudentByName(); break;
+                case 3: calculateStatistics(); break;
+             
+                case 6: System.out.println("Goodbye!"); return;
+                default: System.out.println("Invalid choice.");
+            }
+        }
+    }
+
+    // Checklist 3: Display all students
+    public void displayAllStudents() {
+        System.out.println("\n--- Current Students ---");
+        for (Student student : students) {
+            System.out.println(student); // Uses the custom toString() method
+        }
+    }
+
+    // Checklist 4: Search for a student by name (case-insensitive)
+    public void searchStudentByName() {
+        System.out.print("Enter student name to search: ");
+        String searchName = scanner.nextLine();
+        boolean found = false;
+        for (Student student : students) {
+            if (student.getName().equalsIgnoreCase(searchName)) {
+                System.out.println("Found: " + student);
+                break;
+            }
+        }
+        if (!found) {
+            System.out.println("Studen    }
+
+    // Checklist 5: Calculate statistics
+    public void calculateStatistics() {
+        if (students.isEmpty()) {
+            System.out.println("No students to calculate statistics for.");
+            return;
+        }
+
+        double total = 0;
+        double highest = Double.MIN_VALUE;
+        double lowest = Double.MAX_VALUE;
+
+        for (Student student : students) {
+            double grade = student.getGrade();
+            total += grade;
+            if (grade > highest) highest = grade;
+            if (grade < lowest) lowest = grade;
+        }
+
+    
+    

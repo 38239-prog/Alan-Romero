@@ -1,0 +1,119 @@
+import java.io.*;
+import java.util.*;
+
+public class ToDoList {
+    static final String FILE_NAME = "tasks.txt";
+    static ArrayList<Task> tasks = new ArrayList<>();
+    static Scanner scanner = new Scanner(System.in);}
+    public static void main(String[] args) final in myNum = 15;
+3 myNumTwo = 20; // This is fine since they are not the same variable name
+private final void logError(String msg) {
+System.err.println("ERROR: " + msg);
+}
+public static void main(String[] args) {
+MyClass obj = new MyClass();
+obj.logError("Test error"); // Final method
+}
+public void display() {
+System.out.println("Displaying information...");
+// Simulated display logic
+String content = "Welcome to MyClass!";
+System.out.println("Content: " + content);
+}
+public static void main(String[] args) {
+MyClass obj = new MyClass();
+obj.display(); // Instance method
+}
+private static void load Task() throws IOException{
+    File file= new File (FILE_NAME);
+    if(file.exists())
+        Scanner FileReader = mew Scanner ( file );
+        while ( fileReader = new Scanner )( file ); 
+        While ( FIleReader.hasNextLine)()}{
+             tasks.add ( fileReader.nextLine());
+        }
+    ] fileReader.close();
+
+
+
+    private static void saveTasks () throws IOEException { 
+        BufferedWriter writer = new BufferedWriter (new FileWriter(FileWriter(FILE_NAME)));
+        for(string task;tasks)
+            write.write(tasks)
+            write.newline();
+
+            writer.close();
+
+            private static void viewtasks
+            if(tasks.isEmpty()) System .out.println(x:No tasks.""
+            )
+            }
+
+    static void loadTasks() {
+        try (BufferedReader br = new BufferedReader(new FileReader())) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                // Format: description|status|priority
+                String[] parts = line.split("\\|");
+                if (parts.length >= 2) {
+                    String description = parts[0];
+                    boolean isDone = Boolean.parseBoolean(parts[1]);
+                    String priority = parts.length == 3 ? parts[2] : "Medium"; // default
+                    tasks.add(new Task(description, isDone, priority));
+                }
+            }
+        } catch (FileNotFoundException e) {
+            // File doesn't exist yet; start with empty list
+        } catch (IOException e) {
+            System.out.println("Error loading tasks: " + e.getMessage());
+        }
+    }
+
+    static void saveTasks() {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(FILE_NAME))) {
+            for (Task task : tasks) {
+                bw.write(task.description + "|" + task.isDone + "|" + task.priority);
+                bw.newLine();
+            }
+        } catch (IOException e) {
+            System.out.println("Error saving tasks: " + e.getMessage());
+        }
+    }
+
+    static void addTask() {
+        System.out.print("Enter task description: ");
+        String desc = scanner.nextLine();
+
+        System.out.print("Set prio(High / Medium / Low): ");
+        String priority = scanner.nextLine();
+
+        tasks.add(new Task(desc, false, priority));
+        System.out.println("Task added.");
+    }
+
+    static void viewTasks() 
+        if (tasks.isEmpty()) {
+            System.out.println("No tasks to display.");
+            return;
+        }
+        System.out.println("\nYour Tasks:");
+        for (int i = 0; i < tasks.size(); i++) 
+            Task t = tasks.get(i);
+            String status = t.isDone ? "✅" : ";
+            System.out.printf("%d. [%s] %s (Priority: %s)\n", i + 1, status, t.description, t.priority);
+        }
+   
+
+    
+
+class Task {
+    String description;
+    boolean isDone;
+    String priority;
+
+    public Task(String description, boolean isDone, String priority) {
+        this.description = description;
+        this.isDone = isDone;
+        this.priority = priority;
+    }
+}

@@ -1,0 +1,35 @@
+import java.util.*;
+public class java3classwork {}System.out.println("\n\n"); // gives spaces in code
+        String name = "Alice";
+3 System.out.println(name.length()); // 5
+4 System.out.println(name.toUpperCase()); // ALICE
+5 System.out.println(name.charAt(0)); // A
+6 System.out.println(name + " is learning Java!");public class StringConcatenationExample {
+2 public static void main(String[] args) {
+3 String a = "Hello";
+4 String b = "Hello";
+5 if (a.equals(b)) {
+6 System.out.println("¡Las cadenas son iguales!");
+8 }
+9 }
+10 }
+        system.out.printiln('hello');
+        system.out.printiln("hello");
+        1 import java.util.Scanner;
+2 public class InputExample {
+3 public static void main(String[] args) {
+4 Scanner input = new Scanner(System.in);
+5 System.out.print("Ingrese el nombre: ");
+6 String name = input.nextLine();
+7 System.out.print("Hola " + name + " :D");
+8 }
+9 }1 public class SwitchExample {
+2 public static void main(String[] args) {
+3 int day = 2;
+4 switch (day) {
+5 case 1: System.out.println("Lunes"); break;
+6 case 2: System.out.println("Martes"); break;
+7 default: System.out.println("Otro día");
+8 }
+9 }
+10 }

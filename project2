@@ -1,0 +1,55 @@
+public class NumberGuessingGame {
+    public static void main(String[] args) {
+        // Initialize Scanner for user input
+        Scanner scanner = new Scanner(System.in);
+        // Initialize Random for number generation
+        Random random = new Random();
+        
+        // Generate a random number between 1 and 100
+        int targetNumber = random.nextInt(100) + 1;
+        // Set the number of lives (attempts)
+        int lives = 5;
+        int attempts = 0; // Track total attempts
+        
+        System.out.println("Welcome to the Number Guessing Game!");
+        System.out.println("I'm thinking of a number between 1 and 100.");
+        System.out.println("You have " + lives + " lives. Good luck!");
+
+        // Game loop: continue until user guesses correctly or runs out of lives
+        while (lives > 0) {
+            System.out.print("Enter your guess: ");
+            int guess;
+
+            // Validate user input
+            if (scanner.hasNextInt()) {
+                guess = scanner.nextInt();
+            } else {
+                System.out.println("Please enter a valid integer.");
+                scanner.next(); // Clear invalid input
+                continue; // Prompt again
+            }
+
+            attempts++;
+            lives--; // Deduct a life for each guess
+
+            // Compare guess with target number
+            if (guess == targetNumber) {
+                System.out.println("Congratulations! You guessed the number in " + attempts + " attempts.");
+                break; // Exit loop on correct guess
+            } else if (guess < targetNumber) {
+                System.out.println("Higher! Lives remaining: " + lives);
+            } else { // guess > targetNumber
+                System.out.println("Lower! Lives remaining: " + lives);
+            }
+        }
+
+        // Check if the player has exhausted all lives
+        if (lives == 0) {
+            System.out.println("Game Over! You've run out of lives.");
+            System.out.println("The number was: " + targetNumber);
+        }
+
+        // Close the scanner
+        scanner.close();
+    }
+}
